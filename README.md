@@ -1,9 +1,12 @@
-## !! This Script Is Not Maintained!  This was a prototype that lead to the creation of [slskdn](https://github.com/snapetech/slskdn/), a fork of slskd with this retry-stuck feature built in -- amongst many others. !!
+# slskd retry helper
 
+> **Unmaintained prototype.** The retry workflow is now part of [slskdN](https://github.com/snapetech-org/slskdN). Use this repository to understand the original standalone approach.
 
-# slskd-retry-stuck-downloads
+The helper reads the [slskd](https://github.com/slskd/slskd) queue, retries stuck transfers and can search for an alternative when a peer goes offline.
 
-Utility to automatically retry and replace stuck Soulseek downloads managed by [slskd](https://github.com/slskd/slskd).
+[Supported states](#problem-states-handled) · [Install](#installation) · [Configure](#configuration) · [Examples](#usage) · [Options](#options) · [How retries work](#how-it-works)
+
+Start with one affected transfer and confirm its failure state. Use the interactive workflow first and review the proposed source and size. Automatic replacement changes the queue. Give the script only the API access it needs and keep the key out of shell history.
 
 ## Features
 
@@ -87,4 +90,4 @@ MIT
 
 ## Security scanning
 
-Run scripts/security-scan-local.sh for local Semgrep Community Edition and applicable Trivy scans. Public GitHub Actions workflows run these scans on changes and weekly, alongside any existing CodeQL workflow. See docs/security-scanning.md for offline setup and updates. Run scripts/install-security-hooks.sh once to enable the staged Semgrep pre-commit hook.
+Run scripts/security-scan-local.sh for local Semgrep Community Edition and applicable Trivy scans. Public GitHub Actions workflows run these scans on changes and weekly, alongside any existing CodeQL workflow. See [the scanning guide](docs/security-scanning.md) for offline setup and updates. Run scripts/install-security-hooks.sh once to enable the staged Semgrep pre-commit hook.
